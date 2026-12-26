@@ -167,3 +167,6 @@ Lesson layout: steps without a board span the full width, left-aligned with the 
 
 ## 13 Nov 2026: the Constellations page is now "Observatory"
 Andrew renamed it. Header, phone tab bar, links, help and aria labels say Observatory; each slice is still called a constellation inside it. Storage keys and the `map-before-constellations` tag keep their old names on purpose.
+
+## 26 Dec 2026: the Observatory uses the shared SkillAtlas map
+Andrew wants one standard map across Scholarmate, Paideia and the combat library. `app/src/vendor/skillatlas.*` is a copy of the shared module (master in O:\_skillatlas; edit there, then copy). `ObservatoryMap.tsx` is the chess adapter; `RadialMap.tsx` is removed (git history has it). Levels stay evidence-based: no read-and-click review here. Dropped with the old map: the hover card with its quick buttons (the side panel has them), three highlighted next steps (now one), and ?mission/?stage deep links. Not checked: real phone touch, screen reader on the new canvas.

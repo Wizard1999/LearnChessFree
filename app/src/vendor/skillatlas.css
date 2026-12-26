@@ -1,0 +1,93 @@
+/* Set these on any ancestor, or on .sa, to take on a site's look. The map canvas reads them too. */
+.sa{--_bg:var(--sa-bg,#141414);--_card:var(--sa-card,#1c1c1c);--_ink:var(--sa-ink,#f4f4f1);--_soft:var(--sa-soft,#b0b0ae);--_line:var(--sa-line,#f4f4f138);--_accent:var(--sa-accent,#84e82e);--_on:var(--sa-on-accent,#141414);--_due:var(--sa-next,#ffd27a);
+  color:var(--_ink);font-family:var(--sa-font,system-ui,sans-serif);line-height:1.4;box-sizing:border-box}
+.sa *{box-sizing:border-box;margin:0;padding:0}
+.sa button,.sa select,.sa input,.sa summary{font:inherit;background:var(--_card);color:var(--_ink);border:1px solid var(--_line);border-radius:var(--sa-radius,4px);padding:7px 10px;cursor:pointer}
+.sa button:disabled{opacity:.45;cursor:default}
+.sa button[aria-pressed=true]{border-color:var(--_accent)}
+.sa :focus-visible{outline:3px solid var(--_accent);outline-offset:1px}
+.sa input{cursor:text}
+.sa h2,.sa h3{font-family:var(--sa-display,inherit)}
+.sa h2{font-size:30px;line-height:1.1}
+.sa h3{margin:10px 0 6px}
+.sa-only-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sa-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sa-soft{color:var(--_soft)}
+
+/* map */
+.sa-map{position:fixed;inset:0;z-index:50;background:var(--_bg);display:flex;flex-direction:column;padding:12px;font-size:13px}
+.sa-inline{position:relative!important;inset:auto!important;z-index:auto!important;width:100%;height:100%}
+.sa-panel{border:1px solid var(--_line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--_card);padding:8px}
+.sa-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sa .sa-bar select{max-width:230px}
+.sa .sa-find{width:170px;border-radius:999px}
+.sa .sa-close{margin-left:auto}
+.sa-found{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+.sa-key{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px;color:var(--_soft)}
+.sa-key b{color:var(--_ink)}
+.sa-keyitem{display:inline-flex;gap:5px;align-items:center}
+.sa-dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid var(--_ink);background:linear-gradient(to top,var(--_ink) var(--f,0%),transparent var(--f,0%))}
+.sa-frame{position:relative;flex:1;min-height:0;border:1px solid var(--_line);border-radius:0 0 10px 10px;overflow:hidden}
+.sa-canvas{display:block;touch-action:none;cursor:grab}
+.sa-mini{position:absolute;right:8px;top:8px;width:110px;height:110px;border:1px solid var(--_line);border-radius:6px;background:var(--_card);cursor:pointer}
+.sa-card{position:absolute;right:12px;bottom:12px;width:min(340px,calc(100% - 24px));max-height:60%;overflow:auto;background:var(--_card);border:1px solid var(--_line);border-radius:8px;padding:12px;display:none}
+.sa .sa-card p{margin:4px 0}
+.sa .sa-title{font-weight:600;font-size:1.15em}
+.sa .sa-small{margin:2px}
+.sa-card .sa-row{margin-top:8px}
+.sa-tip{position:absolute;left:12px;bottom:12px;max-width:min(520px,calc(100% - 24px));color:var(--_soft);background:var(--_bg);padding:2px 4px;pointer-events:none}
+.sa-help{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 24px));background:var(--_card);border:1px solid var(--_line);border-radius:10px;padding:16px;display:none}
+.sa .sa-help p{margin:6px 0}
+.sa .sa-help button{border-color:var(--_accent);color:var(--_accent)}
+.sa-list{position:absolute;left:0;top:0;bottom:0;width:min(360px,100%);overflow:auto;background:var(--_card);border-right:1px solid var(--_line);padding:12px;display:none}
+.sa-list summary{margin:2px 0}
+.sa .sa-wide{display:block;width:100%;margin:2px 0;text-align:left}
+.sa-sheet,.sa-floats{display:none}
+
+/* blocks */
+.sa-blocks{position:fixed;inset:0;z-index:45;background:var(--_bg);overflow:auto;padding:16px;font-size:15px;line-height:1.5}
+.sa-wrap{max-width:940px;margin:0 auto}
+.sa-end{justify-content:flex-end}
+.sa-over{gap:32px;align-items:flex-start;margin:8px 0 22px}
+.sa-ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--_accent) var(--p,0%),var(--_line) 0)}
+.sa-ring span{width:104px;height:104px;border-radius:50%;background:var(--_bg);display:grid;place-items:center;align-content:center;line-height:1.1}
+.sa-ring b{font-size:30px}
+.sa-ring small{color:var(--_soft)}
+.sa-legend{display:flex;flex-direction:column;gap:6px}
+.sa .sa-block{display:inline-block;position:relative;width:24px;height:24px;flex:none;padding:0;border:1px solid var(--_soft);border-radius:5px;vertical-align:middle;background:linear-gradient(to top,var(--_accent) var(--f,0%),var(--_card) var(--f,0%))}
+.sa .sa-late{border:2px dashed var(--_due)}
+.sa .sa-assumed{background-image:repeating-linear-gradient(45deg,transparent 0 3px,var(--_soft) 3px 4px)}
+.sa-opened::after{content:"";position:absolute;right:2px;top:2px;width:4px;height:4px;border:1px solid var(--_ink);border-radius:50%}
+.sa-grid{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 12px}
+.sa .sa-round{border-radius:12px;padding:8px 14px}
+.sa-rule{border-bottom:1px solid var(--_line);padding-bottom:12px;margin-bottom:12px}
+.sa-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sa .sa-chips button{border-radius:999px;padding:8px 14px;border-color:transparent}
+.sa .sa-chips button[aria-pressed=true]{background:var(--_accent);color:var(--_on);border-color:var(--_accent);font-weight:700}
+.sa .sa-link{background:none;border:0;padding:0;color:var(--_accent);text-decoration:underline;font-weight:700}
+.sa-section{margin-top:10px}
+.sa-barline{height:8px;background:var(--_line);border-radius:4px;overflow:hidden;margin:4px 0 14px}
+.sa-barline i{display:block;height:100%}
+.sa-foot{margin-top:16px}
+.sa-reading{border:1px solid var(--_line);border-radius:10px;padding:16px;background:var(--_card);margin-top:10px}
+.sa-reading>*{margin-bottom:8px}
+.sa .sa-primary{border-color:var(--_accent)}
+.sa.sa-hover{position:fixed;z-index:60;width:300px;background:var(--_card);border:1px solid var(--_line);border-radius:8px;padding:10px;pointer-events:none;font-size:13px;white-space:pre-line}
+
+/* phone: one Filters sheet, floating buttons, details as a bottom sheet */
+@media (max-width:600px){
+  .sa-map{padding:6px}
+  .sa-sheet{display:flex;gap:8px;justify-content:space-between;margin-bottom:6px}
+  .sa-panel{display:none;max-height:60vh;overflow:auto;border-bottom:1px solid var(--_line);border-radius:10px;margin-bottom:6px}
+  .sa-open .sa-panel{display:block}
+  .sa-frame{border-radius:10px}
+  .sa-desk,.sa .sa-desk,.sa .sa-close{display:none}
+  .sa-floats{display:flex;flex-direction:column;gap:6px;position:absolute;right:8px;bottom:8px}
+  .sa .sa-floats button{width:44px;height:44px;border-radius:50%;font-size:18px}
+  .sa-mini{width:76px;height:76px}
+  .sa-card{left:0;right:0;bottom:0;width:100%;max-height:45%;border-radius:12px 12px 0 0;z-index:2}
+  .sa-tip{display:none}
+  .sa .sa-block{width:28px;height:28px}
+}
+@media (prefers-reduced-motion:reduce){.sa *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.sa [hidden]{display:none!important}
