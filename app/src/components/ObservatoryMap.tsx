@@ -12,9 +12,9 @@ import { skillHomeStages, skillReturns, stageSentence } from '../lib/skillStages
 import type { LessonMeta, Skill } from '../types'
 
 /** Each strand's colour is the look's own token (styles/palette.css). The canvas needs the resolved value, so it is read from the page. */
-const strandColour = (el: HTMLElement, strand: string) => { const css = getComputedStyle(el); return css.getPropertyValue(`--${strand.toLowerCase()}-line`).trim() || css.getPropertyValue('--text-secondary').trim() || 'gray' }
+export const strandColour = (el: HTMLElement, strand: string) => { const css = getComputedStyle(el); return css.getPropertyValue(`--${strand.toLowerCase()}-line`).trim() || css.getPropertyValue('--text-secondary').trim() || 'gray' }
 
-const THEME = {
+export const THEME = {
   '--sa-bg': 'var(--bg)', '--sa-card': 'var(--surface)', '--sa-ink': 'var(--text)', '--sa-soft': 'var(--text-secondary)', '--sa-line': 'var(--divider)',
   '--sa-accent': 'var(--accent)', '--sa-on-accent': 'var(--bg)',
 } as CSSProperties

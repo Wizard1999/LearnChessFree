@@ -170,3 +170,8 @@ Andrew renamed it. Header, phone tab bar, links, help and aria labels say Observ
 
 ## 26 Dec 2026: the Observatory uses the shared SkillAtlas map
 Andrew wants one standard map across Scholarmate, Paideia and the combat library. `app/src/vendor/skillatlas.*` is a copy of the shared module (master in O:\_skillatlas; edit there, then copy). `ObservatoryMap.tsx` is the chess adapter; `RadialMap.tsx` is removed (git history has it). Levels stay evidence-based: no read-and-click review here. Dropped with the old map: the hover card with its quick buttons (the side panel has them), three highlighted next steps (now one), and ?mission/?stage deep links. Not checked: real phone touch, screen reader on the new canvas.
+
+## 26 December 2026: the shared standard, Scholarmate's part (Read record)
+
+Andrew approved O:\_skillatlas\standard. Added `#/reading`: blocks filled by rereading on the 1, 2, 4, 8, 16, 32 day rule, stored under the `reading` key (so it is in the backup). It never changes a level or a recommendation. Levels stay evidence-based. Already met: licence per position (validator), exercise review intervals.
+

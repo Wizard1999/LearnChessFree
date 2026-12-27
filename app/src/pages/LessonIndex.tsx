@@ -160,6 +160,7 @@ export function LessonIndex({ picked, onPick }: { picked?: string | null; onPick
         <PlayNudge compact />
         <div className="overallmore">
           <Button variant="quiet" icon="chevron" className="mapbtn" aria-expanded={mapOpen} aria-controls="mission-panel" tip="Every skill as a small block that fills as you learn it, by subject, with warm-ups to test out" onClick={() => open.setOpen('skillmap', !mapOpen)}>{mapOpen ? 'Hide skills by section' : 'Show skills by section'}</Button>
+          <Link className="small" to="/reading">Reading review: reread on a schedule</Link>
           {mapOpen && md.ctx && <MissionPanel data={md} picked={picked} onPick={onPick} />}
         </div>
       </div>

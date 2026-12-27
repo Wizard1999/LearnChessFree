@@ -20,6 +20,7 @@ import { Lab } from './pages/Lab'
 import { Drill } from './pages/Drill'
 import { Roadmap } from './pages/Roadmap'
 import { ReviewPage } from './pages/Review'
+import { ReadingPage } from './pages/Reading'
 import { SettingsDrawer } from './components/SettingsDrawer'
 import { BRAND } from './brand'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -75,6 +76,7 @@ export default function App() {
         <Route path="/" element={<Today />} />
         <Route path="/today" element={<Navigate to="/" replace />} />
         <Route path="/review" element={<ReviewPage />} />
+        <Route path="/reading" element={<RequireFullContent><ReadingPage /></RequireFullContent>} />
         <Route path="/course" element={<RequireFullContent><Course /></RequireFullContent>} />
         <Route path="/lesson/:id" element={<LessonPage />} />
         <Route path="/practice" element={<RequireFullContent><Practice /></RequireFullContent>} />
