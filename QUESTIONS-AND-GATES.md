@@ -4,6 +4,14 @@
 
 ## Autopilot log
 
+- 2026-11-14 (twenty-first scheduled run): shipped nothing; 395 foreign uncommitted files remain (lessons, app/public/content, `.claude/settings.json`), none modified in the last 30 minutes, so they look abandoned rather than active. Left untouched per the loop rules. Waiting on Andrew: someone needs to review and commit or discard those lesson edits so autopilot can resume.
+
+- 2026-11-14 (twentieth scheduled run): shipped nothing; 395 foreign uncommitted files remain (lessons, app/public/content, `.claude/settings.json`) and node processes are active. Left untouched per the loop rules. Nothing new waits on Andrew; the lesson edits need someone to review and commit them.
+
+- 2026-11-13 (nineteenth scheduled run): shipped nothing; 393 foreign uncommitted files remain (lessons, app/public/content, `tools/fetch_ia_bulk.py`, `.claude/settings.json`), last edits 04:58 today, not mine. Left untouched per the loop rules. Nothing new waits on Andrew; the lesson edits need someone to review and commit them.
+
+- 2026-11-13 (eighteenth scheduled run): shipped nothing; 392 foreign uncommitted files remain (lessons, app/public/content, `.claude/settings.json`), so another session's work is in progress. Left untouched per the loop rules. Nothing waits on Andrew.
+
 - 2026-11-13 (seventeenth scheduled run): shipped nothing; 387 foreign uncommitted files remain (lessons, `tools/fetch_ia_bulk.py`, `.claude/settings.json`) and node processes are active. Left untouched per the loop rules. Nothing waits on Andrew.
 
 - 2026-11-13 (sixteenth scheduled run): shipped nothing; `tools/fetch_scans.py` still running (PIDs 141892, 32416, 98244, 13224) and 367 foreign uncommitted files remain (lessons, `tools/fetch_ia_bulk.py`, `.claude/settings.json`). Left untouched per the loop rules. Nothing waits on Andrew.

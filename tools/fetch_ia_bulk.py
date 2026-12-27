@@ -53,15 +53,17 @@ def main():
     cap = int(_s.argv[_s.argv.index("--max") + 1]) if "--max" in _s.argv else 40
     cat = json.loads(CATALOG.read_text(encoding="utf8")); tags = json.loads(TAGS.read_text(encoding="utf8"))
     held = {r["source_url"].rsplit("/", 1)[-1] for r in cat.values()}
-    q = '(title:chess OR subject:chess) AND date:[1400-01-01 TO 1930-12-31] AND mediatype:texts AND language:(eng OR English)'
+    wide = "--wide" in _s.argv   # also authors and titles without the word chess in them (an opening treatise, a "Handbook of the Game")
+    names = "staunton OR reti OR tarrasch OR nimzowitsch OR lowenthal OR pollock OR mackenzie OR duffy OR sergeant OR griffith OR dunne OR bilguer OR lolli OR ponziani OR philidor OR lopez OR marshall OR bird OR blackburne OR zukertort OR anderssen OR rubinstein OR schlechter OR janowski OR tchigorin OR pillsbury OR lasker OR capablanca OR steinitz OR morphy"
+    q = ('(title:chess OR subject:chess' + (f' OR title:(gambit OR "ruy lopez" OR "game of draughts" OR "royal game" OR "chess-player")' if wide else '') + ')') + ' AND date:[1400-01-01 TO 1930-12-31] AND mediatype:texts AND language:(eng OR English)'
     docs, page = [], 1
     while page <= 4:
-        url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "creator", "date", "downloads", "possible-copyright-status"], "rows": 300, "page": page, "sort[]": "downloads desc", "output": "json"}, doseq=True)
+        url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "creator", "date", "downloads", "subject", "possible-copyright-status"], "rows": 300, "page": page, "sort[]": "downloads desc", "output": "json"}, doseq=True)
         r = get_json(url)["response"]; docs += r["docs"]
         if len(docs) >= r["numFound"]: break
         page += 1
     pool = [d for d in docs if d.get("possible-copyright-status") == "NOT_IN_COPYRIGHT" and d["identifier"] not in held
-            and "chess" in str(d.get("title", "")).lower() and not SKIP.search(str(d.get("title", "")))]
+            and ("chess" in str(d.get("title", "")).lower() or (wide and "chess" in str(d.get("subject", "")).lower())) and not SKIP.search(str(d.get("title", "")))]
     print(f"{len(docs)} found, {len(pool)} candidates after the metadata and title filters")
     stored = 0
     for d in pool:
