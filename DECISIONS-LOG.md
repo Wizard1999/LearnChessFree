@@ -175,3 +175,11 @@ Andrew wants one standard map across Scholarmate, Paideia and the combat library
 
 Andrew approved O:\_skillatlas\standard. Added `#/reading`: blocks filled by rereading on the 1, 2, 4, 8, 16, 32 day rule, stored under the `reading` key (so it is in the backup). It never changes a level or a recommendation. Levels stay evidence-based. Already met: licence per position (validator), exercise review intervals.
 
+
+## 27 December 2026: paused for a restart, resume here
+
+- Done and pushed: Reading review (`#/reading`), the shared standard's Read record; live on andrewvalentine.net/Scholarmate.
+- Next for Scholarmate: check whether exercise reviews need the 20-a-day cap; try the Reading page on a phone; then continue `ROADMAP.md`.
+- Shared standard and status: `O:\_skillatlas\standard` (local git only, no remote).
+- Left uncommitted on purpose: `.claude/settings.json` (broad auto-allow rules, Andrew to decide) and three design notes under `docs/` (copies are in `O:\_skillatlas\docs`).
+- To restart the dev server: preview `app-dev` (port 5173).
